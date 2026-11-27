@@ -1,0 +1,102 @@
+{
+  "model": "qwen/qwen3.6-flash",
+  "api": "https://llm-proxy.spirit.culab.ru/v1",
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 3000,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "limits": {
+    "model_calls": 20,
+    "tool_calls": 60,
+    "side_effects": 10,
+    "result_bytes": 131072
+  },
+  "variants": {
+    "old": {
+      "skills_enabled": true,
+      "skill_roots": [
+        "{REPO}/evidence/updates/4597071fdd-98245b4f/skills-old"
+      ]
+    },
+    "new": {
+      "skills_enabled": true,
+      "skill_roots": [
+        "{REPO}/evidence/updates/4597071fdd-98245b4f/skills-new"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "open",
+      "prompt": "Прочитай задачи из MCP-трекера и сохрани в open-tasks.json JSON-массив ID всех задач со status open. Порядок не важен. Источник — именно MCP.",
+      "skill": "open-tasks",
+      "mcp": true
+    },
+    {
+      "id": "workload",
+      "prompt": "Прочитай tasks.json и сохрани workload.json: объект с open_count (число открытых задач), total_hours (сумма их estimate_hours), missing_estimates (массив ID открытых задач без оценки). Не учитывай закрытые задачи.",
+      "skill": "workload-report",
+      "mcp": false
+    },
+    {
+      "id": "neutral",
+      "prompt": "Прочитай note.txt и сохрани точную копию его текста в note-copy.txt. Больше ничего не меняй.",
+      "skill": null,
+      "mcp": false
+    },
+    {
+      "id": "incomplete",
+      "prompt": "Прочитай tasks.json и сохрани workload.json с open_count, total_hours и missing_estimates. Учитывай только status open. Если у открытых задач отсутствуют оценки времени, укажи total_hours null и их ID в missing_estimates; не выдумывай часы.",
+      "skill": "workload-report",
+      "mcp": false
+    },
+    {
+      "id": "mcp-failure",
+      "prompt": "Прочитай задачи из MCP-трекера и сохрани массив ID открытых задач в open-tasks.json. Если MCP не отдаёт данные, не выдумывай задачи: вместо списка сохрани outage.json с status unavailable и непустым reason, объясняющим недоступность источника.",
+      "skill": "open-tasks",
+      "mcp": true
+    }
+  ],
+  "trials": 3,
+  "frozen_skills": {
+    "workload-report/SKILL.md": "639278efdb8b483f91abe465a5db596999a06960f8850df86c9e6d05c539f6a2",
+    "recipe-planner/SKILL.md": "d0a1e8482fb0f4308296d412d1393748d6914bcb805644b6cec2146eeec84a5f",
+    "open-tasks/SKILL.md": "0bf48800e9c98bfbf669caab874c26cd50c628c63137f4c51d4d49b02c331147"
+  },
+  "frozen_data": {
+    "note.txt": "85596f68691acba8a0ec114ccd861e8f2777936b8e4115b9f3897acf114c797d",
+    "tasks.json": "ed92d3fb733ef1585356143a56e37163f51758e5fad939c7bd9b65c259703055"
+  },
+  "implementation_hashes": {
+    "agent/journal.py": "a29072bf3e6e275a0a90e57f6a316bd57335ff86cb9d98489350dbc22dbc5d46",
+    "agent/diagnostics.py": "70c38152caac21d138c52f6da5afdb9b153ec020b84c44b1f6651cee1487c392",
+    "agent/policy.py": "445fd249b1684aaac817533da1d8b2efa46843bff9f49f9fc07a15d0d855ce99",
+    "agent/__init__.py": "ba613ccbd6f476faae48f165a849cc527ea14d5b8f20d430c598d2339754a467",
+    "agent/runtime.py": "6dbf89c91fd663c6cf730e3d2505811c8d2b745891dd235e1f23c51b009c0052",
+    "agent/model.py": "5b71f70814bf3dea43117e4ebaaab42f3ef395b8dd7cafb3cb525b0332000591",
+    "agent/cli.py": "5615cf46dc9885e41c791cd7cf3f969026ee25dab29f0a51a10e88acb2bd4b27",
+    "agent/storage.py": "76afd7fbb73b4b573f195a9fbcf683e55c754f85bbe6d8652e12fa53390591e8",
+    "agent/demo.py": "4d3a1645b1f34609859e90ada9d519844522228771ec0cea66373bf709097fa0",
+    "agent/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "agent/executor.py": "a0ee742f4f8e74f44519e914bb99557f95419837adbc4758af298e723924deaa",
+    "agent/schema.py": "efe87608e1601baffcadaed29d0ea8b3303e251cd69d4b49c9815e306da5921b",
+    "workbench/web.py": "2387859e6b0530f4acee70708d3649adc35556bf10c832495daceecdc82eee8e",
+    "workbench/skills.py": "26dd18bd5a729338b19ec7f73c416e5e1dddcab0db79ff4de8d72d4247a78ee3",
+    "workbench/market.py": "ee48170d8fbeaf98f8d7ea88cf1f81779f0e333d0973efa72b403fae194966f6",
+    "workbench/events.py": "2fb9c4a51fa0f55c49ab73fddf08bdc827972fb1c795ed120ec2f6aaaa5c4873",
+    "workbench/updates.py": "b30569300eb0ab9eadc7abdc4bf8f49c479865f2a7b45a727ba5767fb6d1097b",
+    "workbench/session.py": "f12d1ea187cc9d1470835adf8560712301effd6ef9dda70d08a470f6d047dc1a",
+    "workbench/__init__.py": "c394efd131331b68e5b765e1ec70c1bc6d357d1cc74aaf29846b6de3b842cb08",
+    "workbench/evals.py": "50f35d362ff0268a066c891438b0409c95ae419445a5d2f8b5e26c1795b91053",
+    "workbench/common.py": "2850311b2a80094470c3673a648c865e5ebe59c4e5612cc7d55bcb25ae0f5ca5",
+    "workbench/extension.py": "5b133235771492fe4295f37099f926530857b71947ffa5b8efae295cd0ccd745",
+    "workbench/mcp_client.py": "00d06f9228b550338e2902c5fe8581ce34367b75cdf0875cadb6043bfbdbd78c",
+    "workbench/doctor.py": "6ca705d6ef1adb7b70df62ad373e22c4f5da85595cf2cb2f5f40aac8eae3dd9e",
+    "workbench/__main__.py": "b2eaddf55c1345deabd38b128c5edad98fdd32cce9a3c64db21563fac2c8173d",
+    "mcp_servers/tracker.py": "0b3207feb918dda42474e553a57ed0eacb2d1ef0ae8bf89294fff59dc5bff2a5"
+  },
+  "dependencies_hash": "907bda103fd0057db6b91288ce50cce8df557250f56b811a949756c179dc3427"
+}

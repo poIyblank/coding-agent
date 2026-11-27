@@ -1,0 +1,24 @@
+{
+  "open/A": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 14152,
+    "output_tokens": 2592,
+    "usage_complete": true,
+    "tool_calls": 7,
+    "mcp_calls": 1,
+    "errors": []
+  },
+  "open/B": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 15747,
+    "output_tokens": 2040,
+    "usage_complete": true,
+    "tool_calls": 7,
+    "mcp_calls": 1,
+    "errors": []
+  }
+}

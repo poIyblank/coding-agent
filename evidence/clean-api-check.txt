@@ -1,0 +1,5 @@
+API host: llm-proxy.spirit.culab.ru
+Model: qwen/qwen3.6-flash
+MCP tools: ['mcp__tracker__read_tasks']
+API: OK
+Usage: {"prompt_tokens": 16, "completion_tokens": 1, "total_tokens": 17, "cost": 4.125e-06, "is_byok": false, "prompt_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0, "audio_tokens": 0, "video_tokens": 0}, "cost_details": {"upstream_inference_cost": 4.125e-06, "upstream_inference_prompt_cost": 3e-06, "upstream_inference_completions_cost": 1.125e-06}, "completion_tokens_details": {"reasoning_tokens": 0, "image_tokens": 0, "audio_tokens": 0}}

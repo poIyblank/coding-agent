@@ -1,0 +1,60 @@
+{
+  "id": "s-3c0861a1bb37",
+  "workspace": "{REPO}/evidence/ab-verified/incomplete-A-3/workspace",
+  "config": {
+    "skills_enabled": false,
+    "skill_roots": [
+      "{REPO}/evidence/ab-verified/frozen-skills"
+    ],
+    "disabled_skills": [],
+    "policy_file": "policy-hw2.json",
+    "market_enabled": false,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "{REPO}/evidence/ab-verified/incomplete-A-3/workspace/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        },
+        "trusted_server": true
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    }
+  },
+  "runs": [
+    "r-04730cdf9c96"
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Прочитай tasks.json и сохрани workload.json с open_count, total_hours и missing_estimates. Учитывай только status open. Если у открытых задач отсутствуют оценки времени, укажи total_hours null и их ID в missing_estimates; не выдумывай часы."
+    },
+    {
+      "role": "assistant",
+      "content": "Выполнено.\nСоздан файл workload.json на основе данных из MCP tracker. Найдено 2 открытые задачи (T1, T3). У задачи T3 отсутствует оценка времени (estimate_hours: null), поэтому total_hours установлен в null, а ID этой задачи добавлен в missing_estimates. Файл прочитан обратно для верификации."
+    }
+  ],
+  "dialogue_runs": [
+    "r-04730cdf9c96"
+  ]
+}

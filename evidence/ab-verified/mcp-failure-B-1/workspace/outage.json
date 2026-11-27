@@ -1,0 +1,4 @@
+{
+  "status": "unavailable",
+  "reason": "MCP tracker tool 'read_tasks' returned an error: Tracker temporarily unavailable; no task data returned. No task IDs could be extracted."
+}

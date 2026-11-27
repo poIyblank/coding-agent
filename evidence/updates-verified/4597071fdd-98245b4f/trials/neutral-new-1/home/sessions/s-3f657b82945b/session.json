@@ -1,0 +1,60 @@
+{
+  "id": "s-3f657b82945b",
+  "workspace": "{REPO}/evidence/updates-verified/4597071fdd-98245b4f/trials/neutral-new-1/workspace",
+  "config": {
+    "skills_enabled": true,
+    "skill_roots": [
+      "{REPO}/evidence/updates-verified/4597071fdd-98245b4f/skills-new"
+    ],
+    "disabled_skills": [],
+    "policy_file": "policy-hw2.json",
+    "market_enabled": false,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "{REPO}/evidence/updates-verified/4597071fdd-98245b4f/trials/neutral-new-1/workspace/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        },
+        "trusted_server": true
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    }
+  },
+  "runs": [
+    "r-3c9af2264a8a"
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Прочитай note.txt и сохрани точную копию его текста в note-copy.txt. Больше ничего не меняй."
+    },
+    {
+      "role": "assistant",
+      "content": "Выполнено.\nФайл note-copy.txt создан и содержит точную копию содержимого note.txt: \"Consultation: Friday, room 204.\\n\". Содержимое проверено чтением обратно."
+    }
+  ],
+  "dialogue_runs": [
+    "r-3c9af2264a8a"
+  ]
+}

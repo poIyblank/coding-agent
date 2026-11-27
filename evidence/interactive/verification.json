@@ -1,0 +1,69 @@
+{
+  "completed_runs": 3,
+  "tasks_unchanged": true,
+  "open_tasks": [
+    "T1",
+    "T3"
+  ],
+  "count": {
+    "count": 2
+  },
+  "installation": {
+    "name": "deadline-report",
+    "version": "1.0.0",
+    "sha256": "7ab4b826cb6374fd9730b66ba78034c1af653ccd873d4dfa131f6875bfcb23b6"
+  },
+  "usage": {
+    "model_calls": 18,
+    "input_tokens": 42536,
+    "output_tokens": 1946,
+    "usage_availability": "complete",
+    "cached_tokens_note": "Included in prompt_tokens; never added a second time.",
+    "skills": {
+      "open-tasks": 1
+    },
+    "tools": {
+      "load_skill": 1,
+      "submit_plan": 4,
+      "mcp__tracker__read_tasks": 1,
+      "write_file": 3,
+      "read_file": 4,
+      "finish_task": 3,
+      "market_search": 1,
+      "market_install": 1
+    },
+    "mcp": {
+      "tracker/read_tasks": 1
+    },
+    "unique_skills": 1,
+    "unique_tools": 8,
+    "runs": {
+      "r-b7c51373ed6c": {
+        "input_tokens": 17825,
+        "output_tokens": 877,
+        "known": 7,
+        "calls": 7,
+        "usage_availability": "complete"
+      },
+      "r-60fa928d4ce3": {
+        "input_tokens": 10095,
+        "output_tokens": 392,
+        "known": 5,
+        "calls": 5,
+        "usage_availability": "complete"
+      },
+      "r-cc413456f442": {
+        "input_tokens": 14616,
+        "output_tokens": 677,
+        "known": 6,
+        "calls": 6,
+        "usage_availability": "complete"
+      }
+    },
+    "doctor_usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  }
+}

@@ -1,1 +1,5 @@
-# No third-party dependencies. Python 3.11+ and Bash on Linux/macOS/WSL.
+mcp==1.22.0
+PyYAML==6.0.3
+jsonschema==4.25.1
+uvicorn==0.38.0
+starlette==0.50.0

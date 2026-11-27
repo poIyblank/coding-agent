@@ -1,0 +1,27 @@
+{
+  "open/old": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 0,
+    "input_tokens": 57505,
+    "output_tokens": 6949,
+    "usage_complete": true,
+    "tool_calls": 25,
+    "mcp_calls": 3,
+    "errors": []
+  },
+  "open/new": {
+    "trials": 3,
+    "passed": 2,
+    "routing_failures": 0,
+    "input_tokens": 40829,
+    "output_tokens": 7786,
+    "usage_complete": false,
+    "tool_calls": 18,
+    "mcp_calls": 3,
+    "errors": [
+      "Diagnostic cohort intentionally stopped before final implementation; no retry or substitution",
+      "trial 3: Output check failed"
+    ]
+  }
+}

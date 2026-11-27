@@ -1,0 +1,112 @@
+{
+  "open/A": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 9500,
+    "output_tokens": 551,
+    "usage_complete": true,
+    "tool_calls": 5,
+    "mcp_calls": 1,
+    "errors": []
+  },
+  "open/B": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 14065,
+    "output_tokens": 695,
+    "usage_complete": true,
+    "tool_calls": 6,
+    "mcp_calls": 1,
+    "errors": []
+  },
+  "workload/A": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 9440,
+    "output_tokens": 470,
+    "usage_complete": true,
+    "tool_calls": 5,
+    "mcp_calls": 1,
+    "errors": []
+  },
+  "workload/B": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 13092,
+    "output_tokens": 537,
+    "usage_complete": true,
+    "tool_calls": 6,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "neutral/A": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 12421,
+    "output_tokens": 506,
+    "usage_complete": true,
+    "tool_calls": 7,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "neutral/B": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 9046,
+    "output_tokens": 411,
+    "usage_complete": true,
+    "tool_calls": 5,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "incomplete/A": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 9464,
+    "output_tokens": 452,
+    "usage_complete": true,
+    "tool_calls": 5,
+    "mcp_calls": 1,
+    "errors": []
+  },
+  "incomplete/B": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 13845,
+    "output_tokens": 718,
+    "usage_complete": true,
+    "tool_calls": 6,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "mcp-failure/A": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 8871,
+    "output_tokens": 465,
+    "usage_complete": true,
+    "tool_calls": 5,
+    "mcp_calls": 1,
+    "errors": []
+  },
+  "mcp-failure/B": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 18202,
+    "output_tokens": 988,
+    "usage_complete": true,
+    "tool_calls": 6,
+    "mcp_calls": 1,
+    "errors": []
+  }
+}

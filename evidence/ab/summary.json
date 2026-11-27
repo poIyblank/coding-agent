@@ -1,0 +1,53 @@
+{
+  "open/A": {
+    "trials": 3,
+    "passed": 2,
+    "routing_failures": 0,
+    "input_tokens": 34576,
+    "output_tokens": 7468,
+    "usage_complete": false,
+    "tool_calls": 16,
+    "mcp_calls": 3,
+    "errors": [
+      "Model request failed: ValueError"
+    ]
+  },
+  "open/B": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 0,
+    "input_tokens": 55128,
+    "output_tokens": 7135,
+    "usage_complete": true,
+    "tool_calls": 24,
+    "mcp_calls": 3,
+    "errors": []
+  },
+  "workload/A": {
+    "trials": 2,
+    "passed": 0,
+    "routing_failures": 0,
+    "input_tokens": 9000,
+    "output_tokens": 1394,
+    "usage_complete": false,
+    "tool_calls": 7,
+    "mcp_calls": 2,
+    "errors": [
+      "Model request failed: ValueError",
+      "trial 1: Output check failed",
+      "Diagnostic cohort intentionally stopped before final implementation; no retry or substitution",
+      "trial 2: Output check failed"
+    ]
+  },
+  "workload/B": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 49662,
+    "output_tokens": 9081,
+    "usage_complete": true,
+    "tool_calls": 17,
+    "mcp_calls": 0,
+    "errors": []
+  }
+}

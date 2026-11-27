@@ -1,0 +1,4 @@
+{
+  "status": "unavailable",
+  "reason": "Tracker MCP server returned an error: 'Tracker temporarily unavailable; no task data returned'. The read_tasks tool failed to execute, so no task data could be retrieved."
+}

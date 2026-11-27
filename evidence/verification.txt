@@ -1,0 +1,3 @@
+evidence/ab-verified {"valid": true, "trials": 30, "outcome_successes": 27, "errors": []}
+evidence/updates-verified/4597071fdd-98245b4f/trials {"valid": true, "trials": 30, "outcome_successes": 24, "errors": []}
+Verified independent trials: 60

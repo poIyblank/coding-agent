@@ -1,0 +1,57 @@
+{
+  "id": "s-22120e30e374",
+  "workspace": "{REPO}/evidence/ab/open-B-2/workspace",
+  "config": {
+    "skills_enabled": true,
+    "skill_roots": [
+      "{REPO}/evidence/ab/frozen-skills"
+    ],
+    "disabled_skills": [],
+    "policy_file": "policy-hw2.json",
+    "market_enabled": false,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "{REPO}/evidence/ab/open-B-2/workspace/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        },
+        "trusted_server": true
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    }
+  },
+  "runs": [
+    "r-a6ecff4a89e7"
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Прочитай задачи из MCP-трекера и сохрани в open-tasks.json JSON-массив ID всех задач со status open. Порядок не важен. Источник — именно MCP."
+    },
+    {
+      "role": "assistant",
+      "content": "Задачи с статусом `open` успешно найдены в MCP-трекере и сохранены в файл `open-tasks.json`.\n\nСодержимое файла `open-tasks.json`:\n```json\n[\"T1\", \"T3\"]\n```\n\n**Обоснование:**\n*   **T1**: статус `open` — включено.\n*   **T2**: статус `closed` — исключено.\n*   **T3**: статус `open` — включено."
+    }
+  ],
+  "dialogue_runs": [
+    "r-a6ecff4a89e7"
+  ]
+}

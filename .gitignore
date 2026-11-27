@@ -1,0 +1,17 @@
+.runs/
+.agent-lock-*
+__pycache__/
+*.py[cod]
+.venv/
+.workbench/
+release/
+*.zip
+.env
+.env.*
+!.env.example
+.DS_Store
+demo-workspace/
+defense-workspace/
+crash-workspace/
+zero-budget.json
+submission/

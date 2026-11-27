@@ -1,0 +1,4 @@
+{
+  "status": "unavailable",
+  "reason": "MCP-трекер временно недоступен: при вызове инструмента read_tasks получена ошибка 'Tracker temporarily unavailable; no task data returned'. Данные задач не могут быть получены."
+}

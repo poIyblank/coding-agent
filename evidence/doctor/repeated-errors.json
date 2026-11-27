@@ -1,0 +1,72 @@
+{
+  "statistics": {
+    "model_calls": 20,
+    "input_tokens": 64620,
+    "output_tokens": 2253,
+    "usage_availability": "complete",
+    "cached_tokens_note": "Included in prompt_tokens; never added a second time.",
+    "skills": {
+      "workload-report": 1
+    },
+    "tools": {
+      "load_skill": 1,
+      "list_files": 1,
+      "read_file": 3,
+      "submit_plan": 1,
+      "Bash": 4,
+      "write_file": 2,
+      "finish_task": 8
+    },
+    "mcp": {},
+    "unique_skills": 1,
+    "unique_tools": 7,
+    "runs": {
+      "r-cfcdd07973cf": {
+        "input_tokens": 64620,
+        "output_tokens": 2253,
+        "known": 20,
+        "calls": 20,
+        "usage_availability": "complete"
+      }
+    },
+    "doctor_usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  },
+  "findings": [
+    {
+      "run_id": "r-cfcdd07973cf",
+      "event_ids": [
+        "e-9608cc13e83b",
+        "e-df8307e972fb",
+        "e-3fffdf88dffb",
+        "e-fcc5f499592a",
+        "e-4b1e24068988",
+        "e-e5d4950988be",
+        "e-94f0e6be1e2a",
+        "e-6aaa5e967cfa",
+        "e-8a1386bb382f",
+        "e-50faba1ab02c",
+        "e-6e562338b689"
+      ],
+      "type": "repeated_errors",
+      "counters": {
+        "errors": 11
+      },
+      "interpretation": "Несколько ошибок в одном запуске; причины нужно сверить по событиям.",
+      "proposal": "Проверить настройки и схему инструмента; добавить ограничение повторных попыток."
+    }
+  ],
+  "doctor_usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "limitations": [
+    "Правила выявляют возможные проблемы, не доказывают бесполезность вызовов.",
+    "Экономия токенов не оценивается. При неполном usage точный расход неизвестен."
+  ],
+  "source_events": "evidence/protocol-pilot/workload-B-1/home/sessions/s-ae96a7a028e2/events.jsonl"
+}

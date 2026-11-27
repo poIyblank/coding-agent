@@ -1,0 +1,60 @@
+{
+  "id": "s-afb2e2a22783",
+  "workspace": "{REPO}/evidence/protocol-pilot/workload-A-1/workspace",
+  "config": {
+    "skills_enabled": false,
+    "skill_roots": [
+      "{REPO}/evidence/protocol-pilot/frozen-skills"
+    ],
+    "disabled_skills": [],
+    "policy_file": "policy-hw2.json",
+    "market_enabled": false,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "{REPO}/evidence/protocol-pilot/workload-A-1/workspace/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        },
+        "trusted_server": true
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    }
+  },
+  "runs": [
+    "r-37ea136d1444"
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Прочитай tasks.json и сохрани workload.json: объект с open_count (число открытых задач), total_hours (сумма их estimate_hours), missing_estimates (массив ID открытых задач без оценки). Не учитывай закрытые задачи."
+    },
+    {
+      "role": "assistant",
+      "content": "The task has been completed. The file `workload.json` was successfully created with the following content:\n- `open_count`: 2 (tasks T1 and T3 are open)\n- `total_hours`: 5 (T1: 2 hours + T3: 3 hours)\n- `missing_estimates`: [] (both open tasks have estimates)\n\nClosed task T2 was correctly excluded from all calculations. No further actions are required."
+    }
+  ],
+  "dialogue_runs": [
+    "r-37ea136d1444"
+  ]
+}

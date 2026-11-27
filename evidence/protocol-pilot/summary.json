@@ -1,0 +1,75 @@
+{
+  "open/A": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 27112,
+    "output_tokens": 1311,
+    "usage_complete": true,
+    "tool_calls": 12,
+    "mcp_calls": 1,
+    "errors": []
+  },
+  "open/B": {
+    "trials": 1,
+    "passed": 0,
+    "routing_failures": 0,
+    "input_tokens": 50463,
+    "output_tokens": 1119,
+    "usage_complete": true,
+    "tool_calls": 20,
+    "mcp_calls": 1,
+    "errors": [
+      "Budget exhausted: model_calls"
+    ]
+  },
+  "workload/A": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 29979,
+    "output_tokens": 998,
+    "usage_complete": true,
+    "tool_calls": 14,
+    "mcp_calls": 1,
+    "errors": []
+  },
+  "workload/B": {
+    "trials": 1,
+    "passed": 0,
+    "routing_failures": 0,
+    "input_tokens": 64620,
+    "output_tokens": 2253,
+    "usage_complete": true,
+    "tool_calls": 20,
+    "mcp_calls": 0,
+    "errors": [
+      "Budget exhausted: model_calls"
+    ]
+  },
+  "neutral/A": {
+    "trials": 1,
+    "passed": 1,
+    "routing_failures": 0,
+    "input_tokens": 13772,
+    "output_tokens": 549,
+    "usage_complete": true,
+    "tool_calls": 7,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "neutral/B": {
+    "trials": 1,
+    "passed": 0,
+    "routing_failures": 0,
+    "input_tokens": 4029,
+    "output_tokens": 93,
+    "usage_complete": false,
+    "tool_calls": 2,
+    "mcp_calls": 0,
+    "errors": [
+      "Diagnostic cohort intentionally stopped before final implementation; no retry or substitution",
+      "trial 1: Output check failed"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "s-77d88de11df9",
+  "workspace": "{TEMP_DIR}/study-ui-keslkn_k",
+  "config": {
+    "skills_enabled": true,
+    "skill_roots": [
+      "skills"
+    ],
+    "disabled_skills": [],
+    "market_enabled": true,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "datasets/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        },
+        "trusted_server": true
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    },
+    "policy_file": "policy-hw2.json"
+  },
+  "runs": [
+    "r-b7c51373ed6c",
+    "r-60fa928d4ce3",
+    "r-cc413456f442"
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Прочитай задачи из MCP-трекера и сохрани в open-tasks.json JSON-массив ID открытых задач."
+    },
+    {
+      "role": "assistant",
+      "content": "Выполнено.\nПрочитал задачи из MCP-трекера. Найдены 2 открытые задачи: T1 (\"Read chapter\") и T3 (\"Write notes\"). Записал их ID в open-tasks.json как JSON-массив [\"T1\", \"T3\"]. Файл прочитан обратно — содержимое подтверждено. Исходные данные трекера не изменялись."
+    },
+    {
+      "role": "user",
+      "content": "Теперь по этому списку сохрани count.json — объект с полем count, равным количеству задач в списке."
+    },
+    {
+      "role": "assistant",
+      "content": "Выполнено.\nСоздан файл count.json с содержимым {\"count\": 2}, что соответствует количеству открытых задач из open-tasks.json. Файл прочитан обратно для подтверждения."
+    },
+    {
+      "role": "user",
+      "content": "Найди в подключённом маркете и установи подходящий навык для отчётов по дедлайнам учебных задач. Запиши в installation.json название, версию и SHA256 установленного навыка. Исходные задачи не меняй."
+    },
+    {
+      "role": "assistant",
+      "content": "Выполнено.\nНавык deadline-report (версия 1.0.0, SHA256: 7ab4b826cb6374fd9730b66ba78034c1af653ccd873d4dfa131f6875bfcb23b6) успешно установлен из маркета. Его метаданные сохранены в файл installation.json. Исходные задачи не изменялись."
+    }
+  ],
+  "dialogue_runs": [
+    "r-b7c51373ed6c",
+    "r-60fa928d4ce3",
+    "r-cc413456f442"
+  ]
+}

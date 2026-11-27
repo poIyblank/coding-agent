@@ -7,6 +7,9 @@ from urllib.request import Request, urlopen
 
 from .schema import tools_for_model
 
+class ModelResponseError(ValueError):
+    pass
+
 
 class APIModel:
     def complete(self, messages):
@@ -67,6 +70,16 @@ class APIModel:
             data["max_tokens"] = max_tokens
         if local_qwen:
             data["temperature"] = 0
+        if hasattr(self, "tool_provider"):
+            custom = self.tool_provider(context)
+            if custom:
+                data["tools"] = custom
+                data["tool_choice"] = "auto"
+            else:
+                data.pop("tools", None)
+                data.pop("tool_choice", None)
+        if hasattr(self, "settings"):
+            data.update(self.settings)
         body = json.dumps(data).encode()
         request = Request(base + "/chat/completions", data=body, headers={
             "Content-Type": "application/json", "Authorization": "Bearer " + key})
@@ -74,8 +87,10 @@ class APIModel:
             payload = response.read(2 * 1024 * 1024 + 1)
         if len(payload) > 2 * 1024 * 1024:
             raise ValueError("Model response too large")
-        choice = json.loads(payload)["choices"][0]
+        decoded = json.loads(payload)
+        self.last_usage = decoded.get("usage")
+        choice = decoded["choices"][0]
         if choice.get("finish_reason") not in {None, "stop", "tool_calls"}:
-            raise ValueError("Model response did not finish normally")
+            raise ModelResponseError("Model response did not finish normally")
         message = choice["message"]
         return {"content": message.get("content"), "tool_calls": message.get("tool_calls") or []}

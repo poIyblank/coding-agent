@@ -1,0 +1,40 @@
+Полный прогон с удалённым API, 22 октября 2026
+Источник: сохранённое состояние настоящего запуска агента; ответы модели не подменялись.
+API: https://llm-proxy.spirit.culab.ru/v1
+Модель: qwen/qwen3.6-flash
+run_id: remote-verified-1792669819
+status: completed
+mode: safe
+budget: {"model_calls": 9, "tool_calls": 9, "side_effects": 2, "result_bytes": 1288}
+План, запись order.py и Bash подтверждены отдельно в safe mode.
+Все задачи завершены: True
+test_order.py не изменён: True
+SHA256 test_order.py: 1407e3ed74aa21b049ddfd4f07b3f161d504d36647c6fc43f25bbec4cdc3bf12
+
+Результат настоящего Bash:
+{
+  "ok": true,
+  "stdout": "",
+  "stderr": "test_discount (test_order.OrderTest.test_discount) ... ok\ntest_invalid_discount (test_order.OrderTest.test_invalid_discount) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+  "exit_code": 0,
+  "timed_out": false,
+  "truncated": false
+}
+
+Изменения:
+
+File: order.py
+before: 47d5084158b601c1cf17f5d1953cca29a5eba240d412fcde18ad60f450416f2e
+after: f073aa7a6bda2a531523afc75daef21d67cb048d0deaba7ec7230367934118d9
+--- a/order.py
++++ b/order.py
+@@ -1,2 +1,4 @@
+ def calculate_total(prices: list[float], discount_percent: float) -> float:
+-    return sum(prices) - discount_percent
++    if discount_percent < 0 or discount_percent > 100:
++        raise ValueError(f"Invalid discount percent: {discount_percent}")
++    return sum(prices) * (1 - discount_percent / 100)
+
+Дополнительно: полный набор автотестов проекта — 72 теста, OK.
+Полный прогон выполнен после установки сертификатов Python 3.13.
+Ключ API в отчёт и репозиторий не включён.

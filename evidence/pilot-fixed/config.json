@@ -1,0 +1,40 @@
+{
+  "model": "qwen/qwen3.6-flash",
+  "api": "https://llm-proxy.spirit.culab.ru/v1",
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 3000
+  },
+  "limits": {
+    "model_calls": 20,
+    "tool_calls": 60,
+    "side_effects": 10,
+    "result_bytes": 131072
+  },
+  "variants": {
+    "A": {
+      "skills_enabled": false
+    },
+    "B": {
+      "skills_enabled": true
+    }
+  },
+  "cases": [
+    {
+      "id": "open",
+      "prompt": "Прочитай задачи из MCP-трекера и сохрани в open-tasks.json JSON-массив ID всех задач со status open. Порядок не важен. Источник — именно MCP.",
+      "skill": "open-tasks",
+      "mcp": true
+    }
+  ],
+  "trials": 1,
+  "frozen_skills": {
+    "workload-report/SKILL.md": "639278efdb8b483f91abe465a5db596999a06960f8850df86c9e6d05c539f6a2",
+    "recipe-planner/SKILL.md": "d0a1e8482fb0f4308296d412d1393748d6914bcb805644b6cec2146eeec84a5f",
+    "open-tasks/SKILL.md": "0bf48800e9c98bfbf669caab874c26cd50c628c63137f4c51d4d49b02c331147"
+  },
+  "frozen_data": {
+    "note.txt": "85596f68691acba8a0ec114ccd861e8f2777936b8e4115b9f3897acf114c797d",
+    "tasks.json": "ed92d3fb733ef1585356143a56e37163f51758e5fad939c7bd9b65c259703055"
+  }
+}

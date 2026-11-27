@@ -1,0 +1,5 @@
+{
+  "max_token_ratio": 1.3,
+  "min_candidate_successes": 12,
+  "rationale": "30% tolerates small output/format variation in this teaching set, while rejecting materially more expensive updates. Missing usage rejects the update."
+}

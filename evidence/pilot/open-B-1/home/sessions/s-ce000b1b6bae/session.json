@@ -1,0 +1,43 @@
+{
+  "id": "s-ce000b1b6bae",
+  "workspace": "{REPO}/evidence/pilot/open-B-1/workspace",
+  "config": {
+    "skills_enabled": true,
+    "skill_roots": [
+      "{REPO}/evidence/pilot/frozen-skills"
+    ],
+    "disabled_skills": [],
+    "market_enabled": false,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "{REPO}/evidence/pilot/open-B-1/workspace/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        }
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    }
+  },
+  "runs": [
+    "r-c626e444917f"
+  ],
+  "dialogue": []
+}

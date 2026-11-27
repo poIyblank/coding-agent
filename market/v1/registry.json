@@ -1,0 +1,10 @@
+{
+  "skills": [
+    {
+      "name": "open-tasks",
+      "path": "open-tasks/SKILL.md",
+      "version": "1.0.0",
+      "sha256": "0bf48800e9c98bfbf669caab874c26cd50c628c63137f4c51d4d49b02c331147"
+    }
+  ]
+}

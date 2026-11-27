@@ -4,10 +4,12 @@ import json
 import os
 from pathlib import Path
 import shutil
+import ssl
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
+from urllib.error import URLError
 
 from agent.cli import checklist
 from agent.demo import DemoModel, FIXED_ORDER, PLAN, call, response
@@ -351,6 +353,24 @@ class RuntimeTest(unittest.TestCase):
         r.drive(SequenceModel([]))
         self.assertEqual(r.s["status"], "model_error")
         self.assertEqual(r.s["spent"]["model_calls"], 2)
+
+    def test_certificate_failure_diagnostic_and_charge_survive_reload(self):
+        r = self.runtime()
+        secret = "fake-provider-token-must-not-be-persisted"
+        error = URLError(ssl.SSLCertVerificationError(1, "issuer details " + secret))
+        model = SequenceModel([])
+        with patch.object(model, "complete", side_effect=error):
+            self.assertEqual(r.drive(model), "model_error")
+
+        r = self.reload(r)
+        self.assertEqual(r.s["status"], "model_error")
+        self.assertIn("SSLCertVerificationError", r.s["error"])
+        self.assertIn("Install Certificates.command", r.s["error"])
+        self.assertNotIn(secret, json.dumps(r.s))
+        self.assertEqual(r.s["spent"]["model_calls"], 1)
+        self.assertEqual(r.s["spent"]["tool_calls"], 0)
+        self.assertEqual(r.s["spent"]["side_effects"], 0)
+        self.assertEqual((self.workspace / "order.py").read_bytes(), self.original)
 
     def test_tool_batch_budget_all_or_nothing(self):
         r = self.runtime(limits={"tool_calls": 1})

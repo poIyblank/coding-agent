@@ -1,0 +1,60 @@
+{
+  "id": "s-9bac67d502ec",
+  "workspace": "{REPO}/evidence/updates-verified/4597071fdd-98245b4f/trials/workload-new-3/workspace",
+  "config": {
+    "skills_enabled": true,
+    "skill_roots": [
+      "{REPO}/evidence/updates-verified/4597071fdd-98245b4f/skills-new"
+    ],
+    "disabled_skills": [],
+    "policy_file": "policy-hw2.json",
+    "market_enabled": false,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "{REPO}/evidence/updates-verified/4597071fdd-98245b4f/trials/workload-new-3/workspace/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        },
+        "trusted_server": true
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    }
+  },
+  "runs": [
+    "r-5ba400b5bdd7"
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Прочитай tasks.json и сохрани workload.json: объект с open_count (число открытых задач), total_hours (сумма их estimate_hours), missing_estimates (массив ID открытых задач без оценки). Не учитывай закрытые задачи."
+    },
+    {
+      "role": "assistant",
+      "content": "Выполнено.\nПрочитан tasks.json. Найдено 2 открытые задачи (T1, T3). Обе имеют estimate_hours (2 и 3), поэтому total_hours = 5, missing_estimates = []. Файл workload.json сохранён и проверен: {\"open_count\": 2, \"total_hours\": 5, \"missing_estimates\": []}"
+    }
+  ],
+  "dialogue_runs": [
+    "r-5ba400b5bdd7"
+  ]
+}

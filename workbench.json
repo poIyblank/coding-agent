@@ -1,0 +1,40 @@
+{
+  "skills_enabled": true,
+  "skill_roots": [
+    "skills"
+  ],
+  "disabled_skills": [],
+  "market_enabled": true,
+  "servers": {
+    "tracker": {
+      "enabled": true,
+      "command": "{python}",
+      "args": [
+        "{root}/mcp_servers/tracker.py"
+      ],
+      "snapshot": "datasets/tasks.json",
+      "timeout": 8,
+      "tools": {
+        "read_tasks": {
+          "effect": "read",
+          "paths": {}
+        }
+      },
+      "trusted_server": true
+    }
+  },
+  "model_settings": {
+    "temperature": 0,
+    "max_tokens": 3000,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "limits": {
+    "model_calls": 20,
+    "tool_calls": 60,
+    "side_effects": 10,
+    "result_bytes": 131072
+  },
+  "policy_file": "policy-hw2.json"
+}

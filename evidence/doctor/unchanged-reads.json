@@ -1,0 +1,59 @@
+{
+  "statistics": {
+    "model_calls": 7,
+    "input_tokens": 13710,
+    "output_tokens": 502,
+    "usage_availability": "complete",
+    "cached_tokens_note": "Included in prompt_tokens; never added a second time.",
+    "skills": {},
+    "tools": {
+      "read_file": 3,
+      "write_file": 2,
+      "submit_plan": 1,
+      "finish_task": 1
+    },
+    "mcp": {},
+    "unique_skills": 0,
+    "unique_tools": 4,
+    "runs": {
+      "r-a601b9ab4534": {
+        "input_tokens": 13710,
+        "output_tokens": 502,
+        "known": 7,
+        "calls": 7,
+        "usage_availability": "complete"
+      }
+    },
+    "doctor_usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  },
+  "findings": [
+    {
+      "run_id": "r-a601b9ab4534",
+      "event_ids": [
+        "e-d725f2cbd87f",
+        "e-17b25f619c81",
+        "e-ce6e8fd21e22"
+      ],
+      "type": "repeated_unchanged_reads",
+      "counters": {
+        "identical_reads": 3
+      },
+      "interpretation": "Одинаковое содержимое читалось несколько раз. Проверка после записи может быть уместной; это не доказательство лишней работы.",
+      "proposal": "Сопоставить с записями; повторно читать только после изменения или для проверки."
+    }
+  ],
+  "doctor_usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "limitations": [
+    "Правила выявляют возможные проблемы, не доказывают бесполезность вызовов.",
+    "Экономия токенов не оценивается. При неполном usage точный расход неизвестен."
+  ],
+  "source_events": "evidence/updates-verified/4597071fdd-98245b4f/trials/neutral-old-3/home/sessions/s-15a11e62bd8f/events.jsonl"
+}

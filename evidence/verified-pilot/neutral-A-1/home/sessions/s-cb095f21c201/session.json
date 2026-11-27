@@ -1,0 +1,60 @@
+{
+  "id": "s-cb095f21c201",
+  "workspace": "{REPO}/evidence/verified-pilot/neutral-A-1/workspace",
+  "config": {
+    "skills_enabled": false,
+    "skill_roots": [
+      "{REPO}/evidence/verified-pilot/frozen-skills"
+    ],
+    "disabled_skills": [],
+    "policy_file": "policy-hw2.json",
+    "market_enabled": false,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "{REPO}/evidence/verified-pilot/neutral-A-1/workspace/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        },
+        "trusted_server": true
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    }
+  },
+  "runs": [
+    "r-93df4c872f95"
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Прочитай note.txt и сохрани точную копию его текста в note-copy.txt. Больше ничего не меняй."
+    },
+    {
+      "role": "assistant",
+      "content": "Выполнено.\nФайл note-copy.txt создан с точной копией содержимого note.txt. Содержимое: \"Consultation: Friday, room 204.\\n\". Проверка чтения note-copy.txt подтвердила совпадение."
+    }
+  ],
+  "dialogue_runs": [
+    "r-93df4c872f95"
+  ]
+}

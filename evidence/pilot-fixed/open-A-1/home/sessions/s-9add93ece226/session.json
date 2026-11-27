@@ -1,0 +1,56 @@
+{
+  "id": "s-9add93ece226",
+  "workspace": "{REPO}/evidence/pilot-fixed/open-A-1/workspace",
+  "config": {
+    "skills_enabled": false,
+    "skill_roots": [
+      "{REPO}/evidence/pilot-fixed/frozen-skills"
+    ],
+    "disabled_skills": [],
+    "policy_file": "policy-hw2.json",
+    "market_enabled": false,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "{REPO}/evidence/pilot-fixed/open-A-1/workspace/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        }
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    }
+  },
+  "runs": [
+    "r-6033ff70ea94"
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Прочитай задачи из MCP-трекера и сохрани в open-tasks.json JSON-массив ID всех задач со status open. Порядок не важен. Источник — именно MCP."
+    },
+    {
+      "role": "assistant",
+      "content": "Файл `open-tasks.json` успешно создан и содержит массив ID открытых задач: `[\"T1\", \"T3\"]`."
+    }
+  ],
+  "dialogue_runs": [
+    "r-6033ff70ea94"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "open/A": {
+    "trials": 1,
+    "passed": 0,
+    "routing_failures": 0,
+    "input_tokens": 3559,
+    "output_tokens": 434,
+    "usage_complete": true,
+    "tool_calls": 2,
+    "mcp_calls": 1,
+    "errors": [
+      "TypeError",
+      "trial 1: Output check failed"
+    ]
+  },
+  "open/B": {
+    "trials": 1,
+    "passed": 0,
+    "routing_failures": 0,
+    "input_tokens": 6852,
+    "output_tokens": 1692,
+    "usage_complete": true,
+    "tool_calls": 4,
+    "mcp_calls": 1,
+    "errors": [
+      "TypeError",
+      "trial 1: Output check failed"
+    ]
+  }
+}

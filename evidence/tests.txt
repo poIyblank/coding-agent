@@ -1,0 +1,100 @@
+test_arbitrary_url_reason_never_reaches_message (test_diagnostics.ModelDiagnosticsTest.test_arbitrary_url_reason_never_reaches_message) ... ok
+test_certificate_failure_direct_and_wrapped (test_diagnostics.ModelDiagnosticsTest.test_certificate_failure_direct_and_wrapped) ... ok
+test_connection_refused (test_diagnostics.ModelDiagnosticsTest.test_connection_refused) ... ok
+test_dns_failure_direct_and_wrapped (test_diagnostics.ModelDiagnosticsTest.test_dns_failure_direct_and_wrapped) ... ok
+test_exception_chain_is_not_rendered (test_diagnostics.ModelDiagnosticsTest.test_exception_chain_is_not_rendered) ... ok
+test_generic_exception_exposes_type_only (test_diagnostics.ModelDiagnosticsTest.test_generic_exception_exposes_type_only) ... ok
+test_http_body_is_never_read (test_diagnostics.ModelDiagnosticsTest.test_http_body_is_never_read) ... ok
+test_http_errors_use_status_before_url_error_classification (test_diagnostics.ModelDiagnosticsTest.test_http_errors_use_status_before_url_error_classification) ... ok
+test_interrupted_connections (test_diagnostics.ModelDiagnosticsTest.test_interrupted_connections) ... ok
+test_malformed_http_status_is_not_rendered (test_diagnostics.ModelDiagnosticsTest.test_malformed_http_status_is_not_rendered) ... ok
+test_network_unreachable (test_diagnostics.ModelDiagnosticsTest.test_network_unreachable) ... ok
+test_other_http_status_uses_safe_generic_hint (test_diagnostics.ModelDiagnosticsTest.test_other_http_status_uses_safe_generic_hint) ... ok
+test_other_tls_failure_direct_and_wrapped (test_diagnostics.ModelDiagnosticsTest.test_other_tls_failure_direct_and_wrapped) ... ok
+test_timeout_direct_and_wrapped (test_diagnostics.ModelDiagnosticsTest.test_timeout_direct_and_wrapped) ... ok
+test_actual_http_adapter_full_tool_call_protocol (test_integration.IntegrationTest.test_actual_http_adapter_full_tool_call_protocol) ... ok
+test_cli_crash_99_and_manual_recovery (test_integration.IntegrationTest.test_cli_crash_99_and_manual_recovery) ... ok
+test_cli_safe_restart_approvals_diff_rollback (test_integration.IntegrationTest.test_cli_safe_restart_approvals_diff_rollback) ... ok
+test_concurrent_workspace_lock (test_integration.IntegrationTest.test_concurrent_workspace_lock) ... ok
+test_default_request_does_not_force_provider_reasoning (test_model.APISettingsTest.test_default_request_does_not_force_provider_reasoning) ... ok
+test_invalid_timeout_rejected_before_http_request (test_model.APISettingsTest.test_invalid_timeout_rejected_before_http_request) ... ok
+test_local_hints_do_not_modify_history_or_remote_requests (test_model.APISettingsTest.test_local_hints_do_not_modify_history_or_remote_requests) ... ok
+test_local_inference_settings_reach_http_request (test_model.APISettingsTest.test_local_inference_settings_reach_http_request) ... ok
+test_schemas_follow_runtime_phase_and_task (test_model.APISettingsTest.test_schemas_follow_runtime_phase_and_task) ... ok
+test_truncated_response_is_not_treated_as_success (test_model.APISettingsTest.test_truncated_response_is_not_treated_as_success) ... ok
+test_verified_task_only_offers_completion_and_final_has_no_tools (test_model.APISettingsTest.test_verified_task_only_offers_completion_and_final_has_no_tools) ... ok
+test_allowed_and_denied_commands (test_runtime.RuntimeTest.test_allowed_and_denied_commands) ... ok
+test_allowed_command_denied_cwd_and_file_subdir (test_runtime.RuntimeTest.test_allowed_command_denied_cwd_and_file_subdir) ... ok
+test_bash_changes_are_also_journaled (test_runtime.RuntimeTest.test_bash_changes_are_also_journaled) ... ok
+test_bash_timeout_and_bounded_output (test_runtime.RuntimeTest.test_bash_timeout_and_bounded_output) ... ok
+test_budgets_survive_plan_approval_and_resume (test_runtime.RuntimeTest.test_budgets_survive_plan_approval_and_resume) ... ok
+test_certificate_failure_diagnostic_and_charge_survive_reload (test_runtime.RuntimeTest.test_certificate_failure_diagnostic_and_charge_survive_reload) ... ok
+test_completed_call_does_not_repeat_after_reload (test_runtime.RuntimeTest.test_completed_call_does_not_repeat_after_reload) ... ok
+test_completed_tasks_not_rerun_on_resume_and_checklist (test_runtime.RuntimeTest.test_completed_tasks_not_rerun_on_resume_and_checklist) ... ok
+test_crash_after_budget_charge_does_not_refund (test_runtime.RuntimeTest.test_crash_after_budget_charge_does_not_refund) ... ok
+test_crash_after_effect_requires_explicit_resolution (test_runtime.RuntimeTest.test_crash_after_effect_requires_explicit_resolution) ... ok
+test_creation_and_deletion_are_journaled_and_rolled_back (test_runtime.RuntimeTest.test_creation_and_deletion_are_journaled_and_rolled_back) ... ok
+test_cycle_in_plan_rejected (test_runtime.RuntimeTest.test_cycle_in_plan_rejected) ... ok
+test_deletion_needs_confirmation_in_auto (test_runtime.RuntimeTest.test_deletion_needs_confirmation_in_auto) ... ok
+test_demo_full_flow_bash_and_unchanged_tests (test_runtime.RuntimeTest.test_demo_full_flow_bash_and_unchanged_tests) ... ok
+test_denial_is_returned_to_model_and_alternative_runs (test_runtime.RuntimeTest.test_denial_is_returned_to_model_and_alternative_runs) ... ok
+test_deny_wins_and_unsupported_shape_even_if_allowlisted (test_runtime.RuntimeTest.test_deny_wins_and_unsupported_shape_even_if_allowlisted) ... ok
+test_diff_and_rollback_after_restart (test_runtime.RuntimeTest.test_diff_and_rollback_after_restart) ... ok
+test_escape_absolute_symlink_and_hardlink_paths (test_runtime.RuntimeTest.test_escape_absolute_symlink_and_hardlink_paths) ... ok
+test_external_change_stops_next_side_effect (test_runtime.RuntimeTest.test_external_change_stops_next_side_effect) ... ok
+test_invalid_json (test_runtime.RuntimeTest.test_invalid_json) ... ok
+test_model_call_budget (test_runtime.RuntimeTest.test_model_call_budget) ... ok
+test_model_charge_survives_crash_and_network_failure (test_runtime.RuntimeTest.test_model_charge_survives_crash_and_network_failure) ... ok
+test_multiple_tool_calls_and_ids (test_runtime.RuntimeTest.test_multiple_tool_calls_and_ids) ... ok
+test_plan_approval_does_not_approve_safe_actions (test_runtime.RuntimeTest.test_plan_approval_does_not_approve_safe_actions) ... ok
+test_plan_blocks_all_side_effect_tools (test_runtime.RuntimeTest.test_plan_blocks_all_side_effect_tools) ... ok
+test_policy_and_state_must_be_outside_workspace (test_runtime.RuntimeTest.test_policy_and_state_must_be_outside_workspace) ... ok
+test_policy_directories_cannot_leave_workspace (test_runtime.RuntimeTest.test_policy_directories_cannot_leave_workspace) ... ok
+test_policy_is_rechecked_after_approval (test_runtime.RuntimeTest.test_policy_is_rechecked_after_approval) ... ok
+test_reject_plan_returns_to_readonly_phase (test_runtime.RuntimeTest.test_reject_plan_returns_to_readonly_phase) ... ok
+test_result_byte_budget_exhaustion_and_truncation (test_runtime.RuntimeTest.test_result_byte_budget_exhaustion_and_truncation) ... ok
+test_results_reserve_space_for_rest_of_batch (test_runtime.RuntimeTest.test_results_reserve_space_for_rest_of_batch) ... ok
+test_reused_id_with_different_arguments_is_protocol_error (test_runtime.RuntimeTest.test_reused_id_with_different_arguments_is_protocol_error) ... ok
+test_rollback_conflict_does_not_overwrite_any_file (test_runtime.RuntimeTest.test_rollback_conflict_does_not_overwrite_any_file) ... ok
+test_rollback_crash_has_explicit_restart (test_runtime.RuntimeTest.test_rollback_crash_has_explicit_restart) ... ok
+test_rollback_preserves_unrelated_file (test_runtime.RuntimeTest.test_rollback_preserves_unrelated_file) ... ok
+test_safe_mode_stops_and_resumes_twice (test_runtime.RuntimeTest.test_safe_mode_stops_and_resumes_twice) ... ok
+test_side_effect_batch_budget_all_or_nothing (test_runtime.RuntimeTest.test_side_effect_batch_budget_all_or_nothing) ... ok
+test_task_dependency_and_wrong_task_id (test_runtime.RuntimeTest.test_task_dependency_and_wrong_task_id) ... ok
+test_tasks_cannot_complete_on_model_claim (test_runtime.RuntimeTest.test_tasks_cannot_complete_on_model_claim) ... ok
+test_tests_readonly (test_runtime.RuntimeTest.test_tests_readonly) ... ok
+test_tool_batch_budget_all_or_nothing (test_runtime.RuntimeTest.test_tool_batch_budget_all_or_nothing) ... ok
+test_tool_error_is_returned_and_agent_continues (test_runtime.RuntimeTest.test_tool_error_is_returned_and_agent_continues) ... ok
+test_tools_have_json_schemas (test_runtime.RuntimeTest.test_tools_have_json_schemas) ... ok
+test_uncertain_abort_stays_blocked (test_runtime.RuntimeTest.test_uncertain_abort_stays_blocked) ... ok
+test_uncertain_bash_cannot_be_retried (test_runtime.RuntimeTest.test_uncertain_bash_cannot_be_retried) ... ok
+test_unicode_result_accounting_in_bytes (test_runtime.RuntimeTest.test_unicode_result_accounting_in_bytes) ... ok
+test_unknown_tool_and_invalid_schema (test_runtime.RuntimeTest.test_unknown_tool_and_invalid_schema) ... ok
+test_a_has_no_catalog_loader_or_skill_instructions (test_workbench.WorkbenchTests.test_a_has_no_catalog_loader_or_skill_instructions) ... ok
+test_doctor_problem_and_similar_normal (test_workbench.WorkbenchTests.test_doctor_problem_and_similar_normal) ... ok
+test_events_required_fields_and_secret_redaction (test_workbench.WorkbenchTests.test_events_required_fields_and_secret_redaction) ... ok
+test_manual_install_cannot_bypass_update_gate (test_workbench.WorkbenchTests.test_manual_install_cannot_bypass_update_gate) ... ok
+test_market_disabled_update_and_bad_package_preserves_copy (test_workbench.WorkbenchTests.test_market_disabled_update_and_bad_package_preserves_copy) ... ok
+test_market_install_autoupdate_new_and_idempotent (test_workbench.WorkbenchTests.test_market_install_autoupdate_new_and_idempotent) ... ok
+test_mcp_policy_denial_happens_before_server_call (test_workbench.WorkbenchTests.test_mcp_policy_denial_happens_before_server_call) ... ok
+test_mcp_read_plan_requires_runtime_evidence (test_workbench.WorkbenchTests.test_mcp_read_plan_requires_runtime_evidence) ... ok
+test_portable_session_rebases_paths_without_model (test_workbench.WorkbenchTests.test_portable_session_rebases_paths_without_model) ... ok
+test_real_mcp_discovery_call_and_timeout (test_workbench.WorkbenchTests.test_real_mcp_discovery_call_and_timeout) ... ok
+test_skills_discovery_errors_and_new_directory (test_workbench.WorkbenchTests.test_skills_discovery_errors_and_new_directory) ... ok
+test_truncated_response_keeps_real_usage (test_workbench.WorkbenchTests.test_truncated_response_keeps_real_usage) ... ok
+test_ui_loopback_csrf_and_saved_settings (test_workbench.WorkbenchTests.test_ui_loopback_csrf_and_saved_settings) ... {REPO}/.venv/lib/python3.13/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+{REPO}/.venv/lib/python3.13/site-packages/starlette/applications.py:233: DeprecationWarning: The `middleware` decorator is deprecated, and will be removed in version 1.0.0. Refer to https://starlette.dev/middleware/#using-middleware for recommended approach.
+  warnings.warn(
+ok
+test_update_decision_accept_reject_unknown_and_regression (test_workbench.WorkbenchTests.test_update_decision_accept_reject_unknown_and_regression) ... ok
+test_update_gate_applies_or_keeps_and_supports_rollback (test_workbench.WorkbenchTests.test_update_gate_applies_or_keeps_and_supports_rollback) ... [market_installed] open-tasks
+[update_decision] open-tasks
+[update_decision] open-tasks
+ok
+test_usage_unknown_partial_and_cache_not_double_counted (test_workbench.WorkbenchTests.test_usage_unknown_partial_and_cache_not_double_counted) ... ok
+
+----------------------------------------------------------------------
+Ran 88 tests in 4.526s
+
+OK

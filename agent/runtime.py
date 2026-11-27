@@ -3,6 +3,7 @@ import json
 import re
 import uuid
 
+from .diagnostics import describe_model_error
 from .executor import Executor
 from .journal import Conflict, changed, digest, readable_diff, restore_file, snapshot
 from .policy import Policy, PolicyError
@@ -76,6 +77,21 @@ def fingerprint(call):
 
 
 class Runtime:
+    read_tools = READ_TOOLS
+    side_tools = SIDE_EFFECTS
+
+    def parse_call(self, name, raw):
+        return parse_arguments(name, raw)
+
+    def check_call(self, name, args):
+        return self.policy.check(name, args, self.s["phase"], self.s["mode"])
+
+    def execute_call(self, name, args):
+        return self.executor.execute(name, args, self.result_cap())
+
+    def allow_empty_read(self, task):
+        return False
+
     def __init__(self, policy, store, state, crash_at=None):
         self.policy, self.store, self.s = policy, store, state
         self.executor = Executor(policy)
@@ -175,7 +191,7 @@ class Runtime:
             "current_task": task, "all_tasks_done": bool(self.s["tasks"]) and all(
                 t["status"] == "done" for t in self.s["tasks"]),
             "ready_to_finish": ready_to_finish,
-            "execution_tools": sorted(READ_TOOLS | SIDE_EFFECTS),
+            "execution_tools": sorted(self.read_tools | self.side_tools),
             "allowed_commands": allowed, "budget_remaining": {
                 k: self.s["limits"][k] - v for k, v in self.s["spent"].items()}
         }, ensure_ascii=False)}
@@ -196,8 +212,8 @@ class Runtime:
                     response = model.complete(self.s["messages"] + [self.context()])
                 except Exception as exc:
                     self.s["status"] = "model_error"
-                    # Provider error bodies are not persisted (may contain secrets).
-                    self.s["error"] = f"Model request failed: {type(exc).__name__}"
+                    # Classify transport/status without persisting provider text or secrets.
+                    self.s["error"] = describe_model_error(exc)
                     self.save()
                     break
                 self.accept(response)
@@ -248,7 +264,7 @@ class Runtime:
                     or len(call["function"]["arguments"]) > 1000000 or call["id"] in ids):
                 return self.protocol_failure("Malformed/duplicate tool-call envelope")
             ids.add(call["id"])
-        new_sides = sum(c["function"]["name"] in SIDE_EFFECTS and c["id"] not in self.s["calls"]
+        new_sides = sum(c["function"]["name"] in self.side_tools and c["id"] not in self.s["calls"]
                         for c in calls)
         # ALL batch resource checks happen before adding any call to the queue.
         self.require_budget(tool_calls=len(calls), side_effects=new_sides,
@@ -310,7 +326,7 @@ class Runtime:
         self.s["calls"][ident] = record
         try:
             self.reload_policy()
-            args = parse_arguments(record["name"], record["raw"])
+            args = self.parse_call(record["name"], record["raw"])
             name = record["name"]
             task = self.current_task()
             if self.s["phase"] == "execute":
@@ -321,7 +337,7 @@ class Runtime:
                 record["task_id"] = task["id"]
             elif "task_id" in args:
                 raise ValidationError("Planning calls must not contain task_id")
-            needs_approval = self.policy.check(name, args, self.s["phase"], self.s["mode"])
+            needs_approval = self.check_call(name, args)
             record["args"] = args
             if needs_approval and not record["approved"]:
                 record["status"] = "awaiting_approval"
@@ -340,7 +356,7 @@ class Runtime:
                 task["actual_result"] = {"summary": args["summary"], "evidence": proof}
                 self.schedule()
                 return self.done(record, {"ok": True, "verified_task": task["id"]})
-            side = name in SIDE_EFFECTS
+            side = name in self.side_tools
             if side:
                 before = snapshot(self.policy)
                 if before != self.s["expected_tree"]:
@@ -356,7 +372,7 @@ class Runtime:
             self.save()  # Started flag and side-effect debit are one atomic replace.
             self.crash("after_charge")
             try:
-                result = self.executor.execute(name, args, self.result_cap())
+                result = self.execute_call(name, args)
             except Exception as exc:
                 result = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
             self.crash("after_execute")
@@ -391,14 +407,14 @@ class Runtime:
         ids = [t["id"] for t in plan["tasks"]]
         if len(set(ids)) != len(ids) or any(not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", x) for x in ids):
             raise ValidationError("Task ids must be unique simple identifiers")
-        known_tools = READ_TOOLS | SIDE_EFFECTS
+        known_tools = self.read_tools | self.side_tools
         for t in plan["tasks"]:
             if t["id"] in t["depends_on"] or not set(t["depends_on"]) <= set(ids):
                 raise ValidationError("Unknown/self dependency")
             if not set(t["tools"]) <= known_tools:
                 raise ValidationError("Invalid task tool list")
             result = t["result"]
-            if result["kind"] != "tests" and not result["paths"]:
+            if result["kind"] != "tests" and not result["paths"] and not self.allow_empty_read(t):
                 raise ValidationError("Result requires at least one path")
             for path in result["paths"]:
                 self.policy.path(path, write=result["kind"] in {"file", "absent"})

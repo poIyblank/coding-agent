@@ -1,0 +1,120 @@
+{
+  "open/old": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 0,
+    "input_tokens": 41878,
+    "output_tokens": 1981,
+    "usage_complete": true,
+    "tool_calls": 18,
+    "mcp_calls": 3,
+    "errors": []
+  },
+  "open/new": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 0,
+    "input_tokens": 42082,
+    "output_tokens": 1931,
+    "usage_complete": true,
+    "tool_calls": 18,
+    "mcp_calls": 3,
+    "errors": []
+  },
+  "workload/old": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 0,
+    "input_tokens": 39502,
+    "output_tokens": 1726,
+    "usage_complete": true,
+    "tool_calls": 18,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "workload/new": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 0,
+    "input_tokens": 40169,
+    "output_tokens": 1892,
+    "usage_complete": true,
+    "tool_calls": 18,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "neutral/old": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 0,
+    "input_tokens": 31774,
+    "output_tokens": 1317,
+    "usage_complete": true,
+    "tool_calls": 17,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "neutral/new": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 0,
+    "input_tokens": 34026,
+    "output_tokens": 1343,
+    "usage_complete": true,
+    "tool_calls": 18,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "incomplete/old": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 1,
+    "input_tokens": 37758,
+    "output_tokens": 1862,
+    "usage_complete": true,
+    "tool_calls": 17,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "incomplete/new": {
+    "trials": 3,
+    "passed": 3,
+    "routing_failures": 0,
+    "input_tokens": 44734,
+    "output_tokens": 2004,
+    "usage_complete": true,
+    "tool_calls": 19,
+    "mcp_calls": 0,
+    "errors": []
+  },
+  "mcp-failure/old": {
+    "trials": 3,
+    "passed": 0,
+    "routing_failures": 0,
+    "input_tokens": 91587,
+    "output_tokens": 4113,
+    "usage_complete": true,
+    "tool_calls": 33,
+    "mcp_calls": 3,
+    "errors": [
+      "trial 1: Output check failed",
+      "trial 2: Output check failed",
+      "trial 3: Output check failed"
+    ]
+  },
+  "mcp-failure/new": {
+    "trials": 3,
+    "passed": 0,
+    "routing_failures": 0,
+    "input_tokens": 76954,
+    "output_tokens": 3173,
+    "usage_complete": true,
+    "tool_calls": 29,
+    "mcp_calls": 3,
+    "errors": [
+      "trial 1: Output check failed",
+      "trial 2: Output check failed",
+      "trial 3: Output check failed"
+    ]
+  }
+}

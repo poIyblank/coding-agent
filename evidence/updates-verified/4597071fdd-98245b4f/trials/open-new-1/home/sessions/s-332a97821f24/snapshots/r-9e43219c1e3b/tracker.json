@@ -1,0 +1,20 @@
+[
+  {
+    "id": "T1",
+    "title": "Read chapter",
+    "status": "open",
+    "estimate_hours": 2
+  },
+  {
+    "id": "T2",
+    "title": "Past exercise",
+    "status": "closed",
+    "estimate_hours": 4
+  },
+  {
+    "id": "T3",
+    "title": "Write notes",
+    "status": "open",
+    "estimate_hours": 3
+  }
+]

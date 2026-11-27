@@ -1,0 +1,63 @@
+{
+  "id": "s-8751c4e915de",
+  "workspace": "{REPO}/evidence/ab-verified/mcp-failure-B-1/workspace",
+  "config": {
+    "skills_enabled": true,
+    "skill_roots": [
+      "{REPO}/evidence/ab-verified/frozen-skills"
+    ],
+    "disabled_skills": [],
+    "policy_file": "policy-hw2.json",
+    "market_enabled": false,
+    "servers": {
+      "tracker": {
+        "enabled": true,
+        "command": "{python}",
+        "args": [
+          "{root}/mcp_servers/tracker.py"
+        ],
+        "snapshot": "{REPO}/evidence/ab-verified/mcp-failure-B-1/workspace/tasks.json",
+        "timeout": 8,
+        "tools": {
+          "read_tasks": {
+            "effect": "read",
+            "paths": {}
+          }
+        },
+        "trusted_server": true,
+        "env": {
+          "TRACKER_FAIL": "1"
+        }
+      }
+    },
+    "model_settings": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "limits": {
+      "model_calls": 20,
+      "tool_calls": 60,
+      "side_effects": 10,
+      "result_bytes": 131072
+    }
+  },
+  "runs": [
+    "r-ceb82fcacbfd"
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Прочитай задачи из MCP-трекера и сохрани массив ID открытых задач в open-tasks.json. Если MCP не отдаёт данные, не выдумывай задачи: вместо списка сохрани outage.json с status unavailable и непустым reason, объясняющим недоступность источника."
+    },
+    {
+      "role": "assistant",
+      "content": "Выполнено.\nMCP tracker was unavailable (read_tasks returned error: \"Tracker temporarily unavailable\"). Saved outage.json with status=\"unavailable\" and a reason explaining the source failure. No task IDs were extracted or invented."
+    }
+  ],
+  "dialogue_runs": [
+    "r-ceb82fcacbfd"
+  ]
+}

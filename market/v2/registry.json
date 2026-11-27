@@ -1,0 +1,16 @@
+{
+  "skills": [
+    {
+      "name": "deadline-report",
+      "path": "deadline-report/SKILL.md",
+      "version": "1.0.0",
+      "sha256": "7ab4b826cb6374fd9730b66ba78034c1af653ccd873d4dfa131f6875bfcb23b6"
+    },
+    {
+      "name": "open-tasks",
+      "path": "open-tasks/SKILL.md",
+      "version": "1.1.0",
+      "sha256": "4597071fddcd88aa687601367dab8abae65cefc1374a706a69f455fc73020f0e"
+    }
+  ]
+}
